@@ -1,0 +1,165 @@
+#====================================================================
+# GITIGNORE - MDV INVOICE (CodeIgniter 4)
+# Daftar file & folder sensitif/sementara yang TIDAK BOLEH di-upload ke GitHub
+#====================================================================
+
+#--------------------------------------------------------------------
+# 1. ENVIRONMENT, KREDENSIAL & RAHASIA (WAJIB DI-IGNORE)
+#--------------------------------------------------------------------
+# File konfigurasi berisi password DB, SMTP email, API key, encryption key
+.env
+.env.*
+.env.backup
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Tetap izinkan file template contoh
+!.env.example
+!env
+
+# Sertifikat, private key & file kredensial
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+*.jks
+*.credentials
+auth.json
+
+#--------------------------------------------------------------------
+# 2. FILE UPLOAD PENGGUNA (LOGO TOKO, TANDA TANGAN ONLINE, DSB.)
+#--------------------------------------------------------------------
+# Jangan commit file tanda tangan asli maupun logo toko yang di-upload runtime
+/public/uploads/*
+!/public/uploads/.gitkeep
+!/public/uploads/index.html
+
+# Pastikan subfolder runtime uploads tidak ikut ter-push
+/public/uploads/store/
+/public/uploads/signatures/
+
+#--------------------------------------------------------------------
+# 3. DIRECTORY WRITABLE CODEIGNITER (CACHE, LOGS, SESSION, DEBUGBAR)
+#--------------------------------------------------------------------
+/writable/cache/*
+!/writable/cache/index.html
+!/writable/cache/.gitkeep
+
+/writable/logs/*
+!/writable/logs/index.html
+!/writable/logs/.gitkeep
+
+/writable/session/*
+!/writable/session/index.html
+!/writable/session/.gitkeep
+
+/writable/uploads/*
+!/writable/uploads/index.html
+!/writable/uploads/.gitkeep
+
+/writable/debugbar/*
+!/writable/debugbar/index.html
+!/writable/debugbar/.gitkeep
+
+# File log error
+php_errors.log
+*.log
+
+#--------------------------------------------------------------------
+# 4. BACKUP & DUMP DATABASE
+#--------------------------------------------------------------------
+# Mencegah data asli klien/penawaran/invoice ter-upload ke GitHub
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.sql.gz
+*.sql.zip
+
+#--------------------------------------------------------------------
+# 5. DEPENDENCY PACKAGES (COMPOSER & NODE)
+#--------------------------------------------------------------------
+/vendor/
+composer.phar
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+#--------------------------------------------------------------------
+# 6. IDE, EDITOR & AI ASSISTANT CONFIG
+#--------------------------------------------------------------------
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains (PhpStorm, IntelliJ, WebStorm)
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Editor lainnya
+*.sublime-project
+*.sublime-workspace
+.phpintel
+/nbproject/
+/nbbuild/
+/dist/
+/nbdist/
+*.swp
+*.swo
+*~
+
+# Workspace lokal AI assistant
+.gemini/
+.claude/
+.cursor/
+.windsurf/
+
+#--------------------------------------------------------------------
+# 7. FILE SAMPAH OS & TEMPORARY
+#--------------------------------------------------------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+.directory
+.Trash-*
+
+# Temporary files
+*.tmp
+*.temp
+
+#--------------------------------------------------------------------
+# 8. TESTING & CODE COVERAGE
+#--------------------------------------------------------------------
+/tests/coverage*
+/phpunit
+.phpunit.cache/
+.phpunit.result.cache
