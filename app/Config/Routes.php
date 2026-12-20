@@ -3,7 +3,7 @@
 use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
-$routes->addRedirect('/', 'login');
+$routes->get('/', 'Auth::login');
 
 // Autentikasi: Login & Logout
 $routes->get('/login', 'Auth::login');
